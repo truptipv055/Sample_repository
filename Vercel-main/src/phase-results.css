@@ -1,0 +1,188 @@
+.phase-result-button {
+  min-width: 70px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #eef1f6;
+  color: #344054;
+}
+
+.phase-result-button.status-pass { background: #e0f6eb; color: #0b7a4f; }
+.phase-result-button.status-fail { background: #fde8e8; color: #b42318; }
+.phase-result-button.status-blocked { background: #fff1d6; color: #9a5b00; }
+.phase-result-button:hover { border-color: currentColor; }
+
+.phase-result-environments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.phase-result-environment {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.phase-result-empty {
+  color: var(--jira-subtle);
+  font-size: 11px;
+}
+
+.phase-result-env {
+  display: block;
+  margin-top: 2px;
+  color: var(--jira-subtle);
+  font-size: 10px;
+}
+
+.testcase-phase-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.testcase-phase-group {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 3px;
+}
+
+.testcase-phase-group-title {
+  color: #526170;
+  font-size: 9px;
+}
+
+.testcase-phase-group-results {
+  display: grid;
+  gap: 3px;
+}
+
+.testcase-phase-chip {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #d6dce5;
+  border-radius: 6px;
+  background: #f5f7fa;
+  padding: 5px 6px;
+}
+
+.testcase-phase-chip > span {
+  overflow: hidden;
+  color: #526170;
+  font-size: 9px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.testcase-phase-chip > small {
+  overflow: hidden;
+  color: #687785;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.testcase-phase-chip.status-pass { border-color: #9bd3b4; background: #eaf7ef; }
+.testcase-phase-chip.status-pass > span { color: #176b4c; }
+.testcase-phase-chip.status-fail { border-color: #efb0b6; background: #fff0f1; }
+.testcase-phase-chip.status-fail > span { color: #a63240; }
+.testcase-phase-chip.status-blocked { border-color: #f2d38c; background: #fff8e8; }
+.testcase-phase-chip.status-blocked > span { color: #81520b; }
+
+.module-case-flag { text-align: center; }
+
+.phase-result-header-actions { display: flex; gap: 8px; }
+
+.phase-result-history {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--jira-border);
+}
+
+.phase-result-history h4 { margin: 0 0 8px; font-size: 13px; }
+
+.phase-result-history ol {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.phase-result-history li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 12px;
+}
+
+.phase-result-history li > span:first-child {
+  border-radius: 999px;
+  background: #f1f2f4;
+  padding: 3px 6px;
+  font-weight: 700;
+}
+
+.phase-result-history time {
+  margin-left: auto;
+  color: var(--jira-subtle);
+}
+
+.phase-result-modal { max-width: 460px; }
+
+.phase-result-details {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.phase-result-details div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px;
+}
+
+.phase-result-details dt {
+  color: var(--jira-subtle);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.phase-result-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.module-column-manager-options label {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.module-column-manager-options label input[type='checkbox'] {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+.module-column-manager-options label span {
+  display: inline;
+  flex: 1 1 auto;
+}

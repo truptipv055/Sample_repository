@@ -1,0 +1,704 @@
+.automation-repository-page {
+  display: grid;
+  gap: 14px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 18px 22px 30px;
+}
+
+.automation-repository-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.automation-repository-heading h1 {
+  margin: 3px 0;
+  color: var(--jira-text);
+  font-size: 24px;
+}
+
+.automation-repository-heading > div > p:last-child {
+  margin: 0;
+  color: var(--jira-subtle);
+  font-size: 13px;
+}
+
+.automation-repository-project-picker {
+  display: grid;
+  min-width: 220px;
+  gap: 5px;
+  color: var(--jira-subtle);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.automation-repository-project-picker select {
+  min-height: 38px;
+  border: 1px solid var(--jira-border);
+  border-radius: 7px;
+  background: var(--jira-surface);
+  color: var(--jira-text);
+  padding: 6px 9px;
+  font: inherit;
+}
+
+.automation-repo-browser {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+
+.automation-repo-security-note {
+  margin: 0;
+  border: 1px solid #e8dfbc;
+  border-radius: 6px;
+  background: #fff9e8;
+  padding: 8px 10px;
+  color: #66551f;
+  font-size: 12px;
+}
+
+.automation-repo-layout {
+  display: grid;
+  min-width: 0;
+  height: min(72vh, 860px);
+  min-height: 500px;
+  grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.automation-repo-explorer,
+.automation-repo-editor-panel {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--jira-border);
+  border-radius: 10px;
+  background: var(--jira-surface);
+}
+
+.automation-repo-explorer {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.automation-repo-explorer-heading {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  border-bottom: 1px solid var(--jira-border);
+  padding: 8px 10px;
+  color: var(--jira-text);
+}
+
+.automation-repo-create-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.automation-repo-icon-button {
+  display: inline-grid;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border-radius: 7px;
+}
+
+.automation-repo-icon-button:hover:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.automation-repo-icon-button:focus-visible {
+  outline: 2px solid rgba(22, 131, 170, 0.55);
+  outline-offset: 2px;
+}
+
+.automation-repo-tree {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 7px 6px;
+}
+
+.automation-repo-tree-item {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 2px;
+  padding-right: 2px;
+  border-radius: 5px;
+}
+
+.automation-repo-tree-row {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  padding-top: 4px;
+  padding-right: 7px;
+  padding-bottom: 4px;
+  color: var(--jira-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.automation-repo-tree-row:hover,
+.automation-repo-tree-row.selected {
+  background: #edf5f8;
+}
+
+.automation-repo-tree-row.selected {
+  color: #075b77;
+  font-weight: 700;
+}
+
+.automation-repo-tree-row:focus-visible {
+  outline: 2px solid rgba(22, 131, 170, 0.45);
+  outline-offset: -2px;
+}
+
+.automation-repo-tree-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1px;
+}
+
+.automation-repo-tree-action {
+  display: inline-grid;
+  width: 25px;
+  height: 26px;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--jira-subtle);
+  cursor: pointer;
+  padding: 0;
+}
+
+.automation-repo-tree-action:hover:not(:disabled) {
+  background: #e9f0f3;
+  color: var(--jira-text);
+}
+
+.automation-repo-tree-action-delete:hover:not(:disabled) {
+  background: #fff0f1;
+  color: var(--jira-danger);
+}
+
+.automation-repo-tree-action:focus-visible {
+  outline: 2px solid rgba(22, 131, 170, 0.55);
+  outline-offset: 1px;
+}
+
+.automation-repo-tree-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.automation-repo-tree-chevron {
+  display: inline-grid;
+  width: 14px;
+  flex: 0 0 14px;
+  place-items: center;
+  color: var(--jira-subtle);
+  font-size: 12px;
+}
+
+.automation-repo-folder-icon {
+  color: #b38326;
+  font-size: 14px;
+}
+
+.automation-repo-file-icon {
+  display: inline-grid;
+  width: 18px;
+  height: 19px;
+  flex: 0 0 18px;
+  place-items: center;
+  color: #526371;
+}
+
+.automation-repo-tree-name {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.automation-repo-file-row .automation-status {
+  flex: 0 0 auto;
+  font-size: 9px;
+}
+
+.automation-repo-editor-panel {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-color: #657f89 #e4edf0;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+}
+
+.automation-repo-editor-panel::-webkit-scrollbar,
+.automation-repo-editor .cm-scroller::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.automation-repo-editor-panel::-webkit-scrollbar-track,
+.automation-repo-editor .cm-scroller::-webkit-scrollbar-track {
+  background: #e4edf0;
+}
+
+.automation-repo-editor-panel::-webkit-scrollbar-thumb,
+.automation-repo-editor .cm-scroller::-webkit-scrollbar-thumb {
+  border: 2px solid #e4edf0;
+  border-radius: 999px;
+  background: #657f89;
+}
+
+.automation-repo-editor-panel::-webkit-scrollbar-thumb:hover,
+.automation-repo-editor .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: #405c66;
+}
+
+.automation-repo-file-header {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--jira-border);
+  padding: 9px 12px;
+}
+
+.automation-repo-file-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+}
+
+.automation-repo-file-title p {
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  color: var(--jira-subtle);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.automation-repo-file-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.automation-repo-editor {
+  min-height: 250px;
+  height: clamp(250px, 45vh, 560px);
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #fff;
+}
+
+.automation-repo-metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  border-bottom: 1px solid var(--jira-border);
+  padding: 10px 12px;
+}
+
+.automation-repo-metadata label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  color: var(--jira-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.automation-repo-metadata input,
+.automation-repo-metadata textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--jira-border);
+  border-radius: 6px;
+  background: var(--jira-surface);
+  color: var(--jira-text);
+  padding: 7px 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.automation-repo-metadata textarea {
+  resize: vertical;
+}
+
+.automation-repo-metadata input:disabled,
+.automation-repo-metadata textarea:disabled {
+  background: #f5f7f8;
+  color: #41525a;
+}
+
+.automation-repo-compare {
+  display: flex;
+  height: 100%;
+  min-height: 250px;
+  flex-direction: column;
+}
+
+.automation-repo-compare > header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--jira-border);
+  padding: 7px 10px;
+  color: var(--jira-text);
+  font-size: 12px;
+}
+
+.automation-repo-compare-labels {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--jira-border);
+  color: var(--jira-subtle);
+  font-size: 11px;
+}
+
+.automation-repo-compare-labels span {
+  padding: 5px 10px;
+}
+
+.automation-repo-compare-labels span + span {
+  border-left: 1px solid var(--jira-border);
+}
+
+.automation-repo-diff {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.automation-repo-diff .cm-mergeView {
+  height: 100%;
+  overflow: auto;
+}
+
+.automation-repo-diff .cm-editor {
+  min-height: 100%;
+  font-size: 12px;
+}
+
+.automation-repo-version-row {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.automation-repo-version-row .automation-repo-version {
+  flex: 1 1 auto;
+}
+
+.automation-repo-version-row > .secondary-button {
+  align-self: center;
+  flex: 0 0 auto;
+}
+
+.automation-repo-editor > .cm-theme-light {
+  height: 100%;
+  min-height: 0;
+}
+
+.automation-repo-editor .cm-editor {
+  height: 100%;
+  min-height: 0;
+  font-size: 13px;
+}
+
+.automation-repo-editor .cm-scroller {
+  height: 100%;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: scroll;
+  font-family: Consolas, 'Courier New', monospace;
+  scrollbar-color: #657f89 #e4edf0;
+  scrollbar-width: auto;
+}
+
+.automation-repo-editor .cm-focused {
+  outline: 0;
+}
+
+.automation-repo-review-comment,
+.automation-repo-archived-note {
+  margin: 8px 12px 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #574414;
+  background: #fff8e6;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.automation-repo-archived-note {
+  color: #6a4b12;
+  background: #fff3d8;
+}
+
+.automation-repo-review-panel {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--jira-border);
+  padding: 10px 12px;
+}
+
+.automation-repo-review-panel label {
+  display: grid;
+  gap: 5px;
+  color: var(--jira-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.automation-repo-review-panel textarea,
+.automation-repo-create-dialog input,
+.automation-repo-create-dialog textarea,
+.automation-repo-create-dialog select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--jira-border);
+  border-radius: 7px;
+  background: var(--jira-surface);
+  color: var(--jira-text);
+  padding: 8px 9px;
+  font: inherit;
+}
+
+.automation-repo-review-panel textarea {
+  resize: vertical;
+}
+
+.automation-repo-review-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.automation-repo-history {
+  flex: 0 0 auto;
+  max-height: 190px;
+  overflow: auto;
+  border-top: 1px solid var(--jira-border);
+  padding: 8px 12px;
+}
+
+.automation-repo-history summary {
+  color: var(--jira-navy);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.automation-repo-version-meta {
+  margin: 8px 0;
+  color: var(--jira-subtle);
+  font-size: 11px;
+}
+
+.automation-repo-version-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.automation-repo-version {
+  display: grid;
+  gap: 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 6px 8px;
+  color: var(--jira-text);
+  cursor: pointer;
+  text-align: left;
+  font-size: 11px;
+}
+
+.automation-repo-version:hover,
+.automation-repo-version.selected {
+  border-color: var(--jira-border);
+  background: #f5f8fa;
+}
+
+.automation-repo-version:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.automation-repo-version small,
+.automation-repo-events small {
+  color: var(--jira-subtle);
+  font-size: 10px;
+}
+
+.automation-repo-events {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--jira-text);
+  font-size: 11px;
+}
+
+.automation-repo-events li {
+  display: grid;
+  gap: 2px;
+}
+
+.automation-repo-events p {
+  margin: 2px 0 0;
+  color: var(--jira-subtle);
+  white-space: pre-wrap;
+}
+
+.automation-repo-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  margin: auto;
+  padding: 24px 12px;
+  color: var(--jira-subtle);
+  text-align: center;
+  font-size: 12px;
+}
+
+.automation-repo-placeholder strong {
+  color: var(--jira-text);
+  font-size: 14px;
+}
+
+.automation-repo-editor-empty {
+  flex: 1 1 auto;
+}
+
+.automation-repo-dialog-backdrop {
+  z-index: 1600;
+}
+
+.automation-repo-create-dialog {
+  width: min(460px, 100%);
+}
+
+.automation-repo-create-dialog .app-modal-header {
+  margin-bottom: 12px;
+}
+
+.automation-repo-create-dialog form {
+  display: grid;
+  gap: 12px;
+}
+
+.automation-repo-create-dialog form > p {
+  margin: 0;
+  color: var(--jira-subtle);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.automation-repo-create-dialog label {
+  display: grid;
+  gap: 5px;
+  color: var(--jira-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.automation-repo-create-dialog .app-modal-actions {
+  margin-top: 4px;
+}
+
+@media (max-width: 1000px) {
+  .automation-repo-layout {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  }
+
+  .automation-repo-explorer {
+    max-height: 70vh;
+  }
+
+  .automation-repo-editor-panel {
+    min-height: 680px;
+  }
+
+  .automation-repo-editor {
+    min-height: 350px;
+  }
+
+  .automation-repo-file-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .automation-repo-file-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .automation-repository-page {
+    padding: 14px 10px 24px;
+  }
+
+  .automation-repository-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .automation-repository-project-picker {
+    min-width: 0;
+  }
+
+  .automation-repo-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .automation-repo-metadata {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .automation-repo-explorer {
+    max-height: 300px;
+  }
+
+  .automation-repo-editor-panel {
+    min-height: 650px;
+  }
+}

@@ -1,0 +1,39 @@
+.admin-user-search,
+.admin-project-tools input,
+.admin-project-tools select {
+  min-width: 180px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px 10px;
+  color: #1e293b;
+  font-size: 12px;
+}
+
+.admin-user-search {
+  width: 300px;
+  max-width: 100%;
+  flex: 0 1 300px;
+}
+
+.admin-project-tools input {
+  width: 220px;
+  flex: 1 1 220px;
+}
+
+.admin-project-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-project-tools select { min-width: 145px; }
+.admin-open-board { color: #00718f; }
+
+.sidebar-project-row .project-pill { display: flex; align-items: center; gap: 8px; }
+.sidebar-project-row .project-pill > span:first-child { flex: 1 1 auto; min-width: 0; }
+.sidebar-project-row .project-pill .sidebar-project-status {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+.sidebar-project-status.status-yet-to-start { background: #94a3b8; }
+.sidebar-project-status.status-wip { background: #1595ab; }
+.sidebar-project-status.status-delayed { background: #f87171; }
