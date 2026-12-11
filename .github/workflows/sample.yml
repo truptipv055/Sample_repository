@@ -1,0 +1,18 @@
+name: Sample
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Success Message
+        run: echo "Code pushed successfully!"
+
+      - name: Display Workflow Status
+        run: echo "Sample!"
